@@ -13,8 +13,8 @@ jobs:
         python: ['3.13']
         include:
           # The oldest and a middle version: newer syntax slips through on 3.12+ alone.
-          - { os: ubuntu-latest, python: '3.9' }
-          - { os: ubuntu-latest, python: '3.11' }
+          - { os: ubuntu-24.04, python: '3.9' }
+          - { os: ubuntu-24.04, python: '3.11' }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
