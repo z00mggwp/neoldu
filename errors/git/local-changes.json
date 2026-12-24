@@ -1,0 +1,14 @@
+{
+  "pattern": "Your local changes to the following files would be overwritten by (?P<action>\\w+)",
+  "example": "error: Your local changes to the following files would be overwritten by checkout:",
+  "en": {
+    "title": "Unsaved changes block the {action}",
+    "why": "git will not overwrite work you have not committed.",
+    "fix": "Commit them, or set them aside with git stash and bring them back with git stash pop."
+  },
+  "tr": {
+    "title": "Kaydedilmemiş değişiklikler {action} işlemini engelliyor",
+    "why": "git commit'lenmemiş işin üzerine yazmaz.",
+    "fix": "Commit'le ya da git stash ile kenara koy, sonra git stash pop ile geri al."
+  }
+}

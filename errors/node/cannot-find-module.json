@@ -1,0 +1,14 @@
+{
+  "pattern": "Cannot find module '(?P<name>[^']+)'",
+  "example": "Error: Cannot find module 'express'",
+  "en": {
+    "title": "Node cannot find {name}",
+    "why": "The package is not installed, or a relative path is wrong.",
+    "fix": "For a package run npm install. For a path starting with ./ check the file name and its folder."
+  },
+  "tr": {
+    "title": "Node {name} modülünü bulamıyor",
+    "why": "Paket kurulu değil ya da göreli yol yanlış.",
+    "fix": "Paketse npm install çalıştır. ./ ile başlayan bir yolsa dosya adını ve klasörünü kontrol et."
+  }
+}

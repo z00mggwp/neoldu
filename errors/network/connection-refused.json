@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:ECONNREFUSED|Connection refused)",
+  "example": "Error: connect ECONNREFUSED 127.0.0.1:5432",
+  "en": {
+    "title": "Nothing is listening there",
+    "why": "The server is not running, or it uses another address or port.",
+    "fix": "Start the server (database, API) and check the host and port in your settings."
+  },
+  "tr": {
+    "title": "Karşıda dinleyen yok",
+    "why": "Sunucu çalışmıyor ya da başka adres veya port kullanıyor.",
+    "fix": "Sunucuyu (veritabanı, API) başlat ve ayarlardaki adres ile portu kontrol et."
+  }
+}

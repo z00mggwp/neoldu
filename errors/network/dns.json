@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:getaddrinfo (?:ENOTFOUND|EAI_AGAIN) (?P<host>[\\w.-]+)|Could not resolve host: (?P<host2>[\\w.-]+))",
+  "example": "curl: (6) Could not resolve host: example.invalid",
+  "en": {
+    "title": "The address {host}{host2} could not be found",
+    "why": "The name is misspelled, or DNS or the internet connection is down.",
+    "fix": "Check the spelling and your connection; nslookup <name> shows what DNS answers."
+  },
+  "tr": {
+    "title": "{host}{host2} adresi bulunamadı",
+    "why": "Ad yanlış yazılmış ya da DNS veya internet bağlantısı yok.",
+    "fix": "Yazımı ve bağlantını kontrol et; nslookup <ad> DNS'in ne cevap verdiğini gösterir."
+  }
+}

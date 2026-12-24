@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:EACCES: permission denied|PermissionError: \\[Errno 13\\]|: Permission denied$)",
+  "example": "bash: ./run.sh: Permission denied",
+  "en": {
+    "title": "Permission denied",
+    "why": "Your user may not read, write or run that file, or a script is not marked as executable.",
+    "fix": "For a script: chmod +x file. Otherwise check who owns it with ls -l. Avoid solving it with sudo unless the file belongs to the system."
+  },
+  "tr": {
+    "title": "İzin verilmedi",
+    "why": "Kullanıcının o dosyayı okuma, yazma ya da çalıştırma izni yok ya da betik çalıştırılabilir değil.",
+    "fix": "Betikse: chmod +x dosya. Değilse sahibine ls -l ile bak. Dosya sisteme ait değilse sudo ile geçiştirme."
+  }
+}

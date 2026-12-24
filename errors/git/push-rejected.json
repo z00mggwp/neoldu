@@ -1,0 +1,14 @@
+{
+  "pattern": "! \\[rejected\\].*\\((?:fetch first|non-fast-forward)\\)",
+  "example": " ! [rejected]        main -> main (fetch first)",
+  "en": {
+    "title": "The remote has commits you do not have",
+    "why": "Someone, or another computer of yours, pushed before you.",
+    "fix": "git pull --rebase, fix any conflicts, then push again. Do not use --force unless you mean to delete those commits."
+  },
+  "tr": {
+    "title": "Uzakta sende olmayan commit'ler var",
+    "why": "Senden önce biri, belki de başka bir bilgisayarın, push yapmış.",
+    "fix": "git pull --rebase yap, çakışma varsa çöz, sonra tekrar push et. O commit'leri silmek istemiyorsan --force kullanma."
+  }
+}

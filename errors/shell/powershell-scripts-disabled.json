@@ -1,0 +1,14 @@
+{
+  "pattern": "cannot be loaded because running scripts is disabled on this system",
+  "example": "npm.ps1 cannot be loaded because running scripts is disabled on this system.",
+  "en": {
+    "title": "PowerShell does not run scripts yet",
+    "why": "The execution policy blocks .ps1 files.",
+    "fix": "To allow your own and signed scripts: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned"
+  },
+  "tr": {
+    "title": "PowerShell betik çalıştırmaya kapalı",
+    "why": "Yürütme ilkesi .ps1 dosyalarını engelliyor.",
+    "fix": "Kendi betiklerine ve imzalı olanlara izin vermek için: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned"
+  }
+}

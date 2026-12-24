@@ -1,0 +1,57 @@
+# neoldu
+
+[![CI](https://github.com/z00mggwp/neoldu/actions/workflows/ci.yml/badge.svg)](https://github.com/z00mggwp/neoldu/actions/workflows/ci.yml)
+
+**Terminaldeki hata ne diyor? Türkçe anlatır, hiçbir yere göndermez.**
+*Explains the error in your terminal, in Turkish or English. Offline.*
+
+```text
+$ neoldu -- node server.js
+Error: listen EADDRINUSE: address already in use :::3000
+
+● 3000 portu dolu
+  Neden: Başka bir program, çoğu zaman bunun açık kalmış eski kopyası, bu portu dinliyor.
+  Çözüm: Programı bul (Windows: netstat -ano | findstr :3000, Linux/macOS: lsof -i :3000) ve kapat ya da başka port kullan.
+```
+
+## Neden bir tane daha?
+
+- **İnternet ve API anahtarı yok.** Loglarında parola, yol ve şirket kodu olabilir; hiçbiri bilgisayarından çıkmaz.
+- **Türkçe.** Dil, sistem ayarından seçilir (`--lang tr` / `--lang en`).
+- **Tahmin yürütmez.** Her açıklamayı bir insan yazdı. Tanımadığı hatada "tanımıyorum" der.
+
+## Kurulum
+
+Python 3.9+ yeterli, başka bağımlılık yok.
+
+```bash
+pip install git+https://github.com/z00mggwp/neoldu
+```
+
+## Kullanım
+
+```bash
+neoldu -- npm run dev          # komutu çalıştırır, hata verirse açıklar
+npm run build 2>&1 | neoldu    # çıktıyı boru ile ver
+neoldu build.log               # kayıtlı bir logu oku
+```
+
+`--` ile çalıştırınca komutun çıkış kodu korunur. Komutun çıktısı yakalandığı için soru soran
+(etkileşimli) komutlarda `neoldu` kullanma.
+
+## Tanıdığı hatalar
+
+Python, Node ve npm, git ve SSH, kabuk (bash, PowerShell, cmd), Docker ve ağ. Tam liste: [errors/](errors).
+
+## Hata eklemek
+
+Her hata `errors/` altında tek bir küçük dosya. Kod yazmana gerek yok: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## In English
+
+`neoldu` ("what happened?") matches your output against a folder of known errors and explains them.
+No network, no API key, no dependencies. Add an error by adding one JSON file.
+
+## Lisans
+
+[MIT](LICENSE)

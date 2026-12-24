@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:IndentationError|TabError): (?P<detail>[^\\n]+)",
+  "example": "IndentationError: unexpected indent",
+  "en": {
+    "title": "Python indentation is wrong",
+    "why": "Lines in one block do not start in the same column, or tabs and spaces are mixed ({detail}).",
+    "fix": "Go to the line shown above the error and use 4 spaces for each level."
+  },
+  "tr": {
+    "title": "Python'da girinti hatası",
+    "why": "Aynı bloktaki satırlar aynı hizada değil ya da sekme ile boşluk karışmış ({detail}).",
+    "fix": "Hatanın üstünde yazan satıra git; her seviye için 4 boşluk kullan."
+  }
+}

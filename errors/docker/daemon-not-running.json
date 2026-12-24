@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:Cannot connect to the Docker daemon|error during connect:.*docker)",
+  "example": "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?",
+  "en": {
+    "title": "Docker is not running",
+    "why": "The docker command cannot reach the engine.",
+    "fix": "Start Docker Desktop, or on Linux: sudo systemctl start docker."
+  },
+  "tr": {
+    "title": "Docker çalışmıyor",
+    "why": "docker komutu motora ulaşamıyor.",
+    "fix": "Docker Desktop'ı aç; Linux'ta: sudo systemctl start docker."
+  }
+}

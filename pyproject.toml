@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neoldu"
+version = "0.1.0"
+description = "Explains the error in your terminal, in Turkish or English. Offline."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+
+[project.scripts]
+neoldu = "neoldu:main"
+
+[tool.setuptools]
+py-modules = ["neoldu"]
+packages = ["errors", "errors.docker", "errors.git", "errors.network", "errors.node", "errors.python", "errors.shell"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json"]

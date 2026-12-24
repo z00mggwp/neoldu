@@ -1,0 +1,14 @@
+{
+  "pattern": "EADDRINUSE[^\\n]*?:(?P<port>\\d+)",
+  "example": "Error: listen EADDRINUSE: address already in use :::3000",
+  "en": {
+    "title": "Port {port} is already taken",
+    "why": "Another program, often an old copy of this one, is listening on it.",
+    "fix": "Find it (Windows: netstat -ano | findstr :{port}, Linux/macOS: lsof -i :{port}) and close it, or use another port."
+  },
+  "tr": {
+    "title": "{port} portu dolu",
+    "why": "Başka bir program, çoğu zaman bunun açık kalmış eski kopyası, bu portu dinliyor.",
+    "fix": "Programı bul (Windows: netstat -ano | findstr :{port}, Linux/macOS: lsof -i :{port}) ve kapat ya da başka port kullan."
+  }
+}

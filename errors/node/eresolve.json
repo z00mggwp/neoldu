@@ -1,0 +1,14 @@
+{
+  "pattern": "ERESOLVE (?:unable to resolve dependency tree|could not resolve)",
+  "example": "npm error ERESOLVE unable to resolve dependency tree",
+  "en": {
+    "title": "npm cannot agree on package versions",
+    "why": "Two packages ask for versions of a third one that do not fit together.",
+    "fix": "Read the 'peer' lines to see which two, then update one of them. --legacy-peer-deps skips the check but can break things."
+  },
+  "tr": {
+    "title": "npm paket sürümlerini uzlaştıramıyor",
+    "why": "İki paket, üçüncü bir paketin birbiriyle uyuşmayan sürümlerini istiyor.",
+    "fix": "Hangi ikisi olduğunu 'peer' satırlarından oku ve birini güncelle. --legacy-peer-deps kontrolü atlar ama bir şeyleri bozabilir."
+  }
+}

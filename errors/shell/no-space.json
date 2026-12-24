@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:No space left on device|ENOSPC)",
+  "example": "cp: error writing 'x': No space left on device",
+  "en": {
+    "title": "The disk is full",
+    "why": "There is no room left, or (on Linux) no free inodes.",
+    "fix": "Check with df -h and df -i (Windows: Settings > Storage) and delete what you do not need."
+  },
+  "tr": {
+    "title": "Disk dolu",
+    "why": "Yer kalmadı ya da (Linux'ta) boş inode yok.",
+    "fix": "df -h ve df -i ile bak (Windows: Ayarlar > Depolama) ve gereksizleri sil."
+  }
+}

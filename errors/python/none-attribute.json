@@ -1,0 +1,14 @@
+{
+  "pattern": "AttributeError: 'NoneType' object has no attribute '(?P<name>\\w+)'",
+  "example": "AttributeError: 'NoneType' object has no attribute 'group'",
+  "en": {
+    "title": "You used .{name} on None",
+    "why": "Something that should have returned an object returned None, for example a search that found nothing.",
+    "fix": "Find where that value comes from and check it for None before using .{name}."
+  },
+  "tr": {
+    "title": "None üzerinde .{name} kullanıldı",
+    "why": "Nesne döndürmesi gereken bir şey None döndürdü; örneğin hiçbir şey bulamayan bir arama.",
+    "fix": "Değerin nereden geldiğine bak ve .{name} kullanmadan önce None olup olmadığını kontrol et."
+  }
+}

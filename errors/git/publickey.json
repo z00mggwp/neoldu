@@ -1,0 +1,14 @@
+{
+  "pattern": "Permission denied \\(publickey[^)]*\\)",
+  "example": "git@github.com: Permission denied (publickey).",
+  "en": {
+    "title": "The server did not accept your SSH key",
+    "why": "No key was offered, or the server does not know the one that was.",
+    "fix": "Check with ssh -T git@github.com (use your server's name) and add your public key (~/.ssh/*.pub) to the account."
+  },
+  "tr": {
+    "title": "Sunucu SSH anahtarını kabul etmedi",
+    "why": "Ya hiç anahtar gönderilmedi ya da sunucu gönderileni tanımıyor.",
+    "fix": "ssh -T git@github.com ile dene (kendi sunucunun adını yaz) ve açık anahtarını (~/.ssh/*.pub) hesaba ekle."
+  }
+}

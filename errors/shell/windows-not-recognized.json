@@ -1,0 +1,14 @@
+{
+  "pattern": "'(?P<name>[^'\\n]+)' is not recognized as an internal or external command",
+  "example": "'node' is not recognized as an internal or external command,",
+  "en": {
+    "title": "Windows does not know the command {name}",
+    "why": "It is not installed, or its folder is not on PATH.",
+    "fix": "Install it and open a new terminal. Check with: where {name}"
+  },
+  "tr": {
+    "title": "Windows {name} komutunu tanımıyor",
+    "why": "Kurulu değil ya da klasörü PATH'te yok.",
+    "fix": "Kur ve yeni bir terminal aç. Kontrol için: where {name}"
+  }
+}

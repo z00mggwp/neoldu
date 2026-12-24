@@ -1,0 +1,14 @@
+{
+  "pattern": "ModuleNotFoundError: No module named '(?P<name>[^']+)'",
+  "example": "ModuleNotFoundError: No module named 'requests'",
+  "en": {
+    "title": "Python cannot find the module {name}",
+    "why": "The package is not installed for the Python that ran this program.",
+    "fix": "Install it with the same Python: python -m pip install <package>. The package name can differ from {name}; check the library's documentation."
+  },
+  "tr": {
+    "title": "Python {name} modülünü bulamıyor",
+    "why": "Paket, programı çalıştıran Python'da kurulu değil.",
+    "fix": "Aynı Python ile kur: python -m pip install <paket>. Paket adı {name} ile aynı olmayabilir; kütüphanenin belgesine bak."
+  }
+}

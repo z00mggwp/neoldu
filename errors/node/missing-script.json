@@ -1,0 +1,14 @@
+{
+  "pattern": "Missing script: \"(?P<name>[^\"]+)\"",
+  "example": "npm error Missing script: \"start\"",
+  "en": {
+    "title": "package.json has no script named {name}",
+    "why": "npm run only runs what is listed under \"scripts\".",
+    "fix": "Run npm run to see the list, and check that you are in the right folder."
+  },
+  "tr": {
+    "title": "package.json içinde {name} adlı komut yok",
+    "why": "npm run yalnızca \"scripts\" altında yazanları çalıştırır.",
+    "fix": "Listeyi görmek için npm run yaz; doğru klasörde olduğunu da kontrol et."
+  }
+}

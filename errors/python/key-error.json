@@ -1,0 +1,14 @@
+{
+  "pattern": "(?m)^KeyError: (?P<key>.+)$",
+  "example": "KeyError: 'email'",
+  "en": {
+    "title": "The dictionary has no key {key}",
+    "why": "The program asked for a key that is not there.",
+    "fix": "Print the dictionary's keys, or use .get({key}) with a default value."
+  },
+  "tr": {
+    "title": "Sözlükte {key} anahtarı yok",
+    "why": "Program olmayan bir anahtarı istedi.",
+    "fix": "Sözlüğün anahtarlarını yazdır ya da varsayılan değerli .get({key}) kullan."
+  }
+}

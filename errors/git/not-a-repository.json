@@ -1,0 +1,14 @@
+{
+  "pattern": "fatal: not a git repository",
+  "example": "fatal: not a git repository (or any of the parent directories): .git",
+  "en": {
+    "title": "This folder is not a git repository",
+    "why": "git found no .git folder here or above.",
+    "fix": "cd into your project, or run git init to start a repository here."
+  },
+  "tr": {
+    "title": "Bu klasör bir git deposu değil",
+    "why": "git burada ya da üst klasörlerde .git bulamadı.",
+    "fix": "Proje klasörüne geç ya da burada depo başlatmak için git init yaz."
+  }
+}

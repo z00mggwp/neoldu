@@ -1,0 +1,14 @@
+{
+  "pattern": "TypeError: Cannot read propert(?:y|ies) of (?P<value>undefined|null)(?: \\(reading '(?P<name>[^']+)'\\))?",
+  "example": "TypeError: Cannot read properties of undefined (reading 'map')",
+  "en": {
+    "title": "A property was read from {value}",
+    "why": "The thing before the dot is {value}, often data that has not arrived yet.",
+    "fix": "Go to the first line of the stack that is your code and check that value. ?. avoids the crash if empty is expected."
+  },
+  "tr": {
+    "title": "{value} üzerinden bir özellik okundu",
+    "why": "Noktadan önceki şey {value}; çoğu zaman henüz gelmemiş veridir.",
+    "fix": "Hata yığınında senin koduna ait ilk satıra git ve o değeri kontrol et. Boş olması normalse ?. kullan."
+  }
+}

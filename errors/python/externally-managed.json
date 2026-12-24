@@ -1,0 +1,14 @@
+{
+  "pattern": "error: externally-managed-environment",
+  "example": "error: externally-managed-environment",
+  "en": {
+    "title": "pip refuses to install into the system Python",
+    "why": "Your operating system manages that Python, so pip leaves it alone.",
+    "fix": "Make a virtual environment: python3 -m venv .venv, activate it, then install."
+  },
+  "tr": {
+    "title": "pip sistem Python'una kurmayı reddediyor",
+    "why": "Bu Python'u işletim sistemi yönetiyor, pip ona dokunmuyor.",
+    "fix": "Sanal ortam aç: python3 -m venv .venv, etkinleştir, sonra kur."
+  }
+}

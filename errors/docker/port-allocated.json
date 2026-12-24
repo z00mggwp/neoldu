@@ -1,0 +1,14 @@
+{
+  "pattern": "Bind for [^\\n]*?:(?P<port>\\d+) failed: port is already allocated",
+  "example": "Bind for 0.0.0.0:5432 failed: port is already allocated",
+  "en": {
+    "title": "Port {port} is already taken",
+    "why": "Another container or program uses it.",
+    "fix": "See docker ps and stop that one, or map another port: -p 5433:{port}."
+  },
+  "tr": {
+    "title": "{port} portu dolu",
+    "why": "Başka bir konteyner ya da program kullanıyor.",
+    "fix": "docker ps ile bulup durdur ya da başka port eşle: -p 5433:{port}."
+  }
+}

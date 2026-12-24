@@ -1,0 +1,56 @@
+import re
+import sys
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import BytesIO, StringIO, TextIOWrapper
+from unittest import mock
+
+from neoldu import default_lang, explain, load_errors, main
+
+
+class ErrorFileTests(unittest.TestCase):
+    def test_every_file_is_complete_and_explains_its_own_example(self):
+        errors = load_errors()
+        self.assertTrue(errors)
+        for name, entry in errors.items():
+            with self.subTest(name):
+                groups = set(re.compile(entry["pattern"], re.M).groupindex)
+                for lang in ("en", "tr"):
+                    self.assertEqual(set(entry[lang]), {"title", "why", "fix"})
+                    used = {m for text in entry[lang].values() for m in re.findall(r"\{(\w+)\}", text)}
+                    self.assertLessEqual(used, groups)
+                    found = [e for e in explain(entry["example"], lang, limit=99) if e.id == name]
+                    self.assertEqual(len(found), 1, "the example does not match")
+                    self.assertNotRegex(" ".join(found[0][1:]), r"\{\w+\}")
+
+
+class BehaviourTests(unittest.TestCase):
+    def test_unrelated_text_explains_nothing(self):
+        self.assertEqual(explain("Build succeeded. 0 warnings. File not found handling: ok"), [])
+
+    def test_order_colours_and_groups(self):
+        text = "\x1b[31mfatal: not a git repository\x1b[0m\r\nModuleNotFoundError: No module named 'yaml'\r\n"
+        found = explain(text, "en")
+        self.assertEqual([e.id for e in found], ["git/not-a-repository", "python/module-not-found"])
+        self.assertIn("yaml", found[1].title)
+
+    def test_language_follows_the_environment(self):
+        with mock.patch.dict("os.environ", {"NEOLDU_LANG": "tr_TR.UTF-8"}):
+            self.assertEqual(default_lang(), "tr")
+
+    def test_keeps_the_exit_code_of_the_command(self):
+        err = StringIO()
+        script = "import sys; print('EADDRINUSE :::3000'); sys.exit(3)"
+        out = TextIOWrapper(BytesIO())
+        with redirect_stderr(err), redirect_stdout(out):
+            code = main(["--lang", "tr", "--", sys.executable, "-c", script])
+        self.assertEqual(code, 3)
+        self.assertIn(b"EADDRINUSE", out.buffer.getvalue())
+        self.assertIn("3000 portu dolu", err.getvalue())
+        with redirect_stderr(StringIO()) as missing:
+            self.assertEqual(main(["--lang", "en", "--", "no-such-command-here"]), 127)
+        self.assertIn("was not found", missing.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,14 @@
+{
+  "pattern": "CONFLICT \\([^)]*\\): Merge conflict in (?P<file>[^\\n]+)",
+  "example": "CONFLICT (content): Merge conflict in src/app.js",
+  "en": {
+    "title": "Merge conflict in {file}",
+    "why": "Both sides changed the same lines.",
+    "fix": "Open {file}, choose between the <<<<<<< and >>>>>>> parts, delete the markers, then git add and continue."
+  },
+  "tr": {
+    "title": "{file} dosyasında çakışma",
+    "why": "İki taraf da aynı satırları değiştirmiş.",
+    "fix": "{file} dosyasını aç, <<<<<<< ile >>>>>>> arasındaki kısımlardan birini seç, işaretleri sil, sonra git add yapıp devam et."
+  }
+}

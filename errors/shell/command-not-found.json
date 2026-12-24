@@ -1,0 +1,14 @@
+{
+  "pattern": "(?m)(?:^|: )(?P<name>[\\w.+-]+): (?:command )?not found$",
+  "example": "bash: docker: command not found",
+  "en": {
+    "title": "The command {name} was not found",
+    "why": "It is not installed, or its folder is not on PATH.",
+    "fix": "Install it, or if you just did, open a new terminal so PATH is read again."
+  },
+  "tr": {
+    "title": "{name} komutu bulunamadı",
+    "why": "Kurulu değil ya da klasörü PATH'te yok.",
+    "fix": "Kur; yeni kurduysan PATH'in yeniden okunması için yeni bir terminal aç."
+  }
+}
