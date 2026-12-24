@@ -1,0 +1,14 @@
+{
+  "pattern": "error: remote (?P<remote>\\S+?) already exists",
+  "example": "error: remote origin already exists.",
+  "en": {
+    "title": "A remote called {remote} is already set",
+    "why": "The repository already points somewhere under that name.",
+    "fix": "See it with git remote -v. To change the address: git remote set-url {remote} URL"
+  },
+  "tr": {
+    "title": "{remote} adlı uzak adres zaten var",
+    "why": "Depo bu adla bir adrese zaten bağlı.",
+    "fix": "git remote -v ile bak. Adresi değiştirmek için: git remote set-url {remote} URL"
+  }
+}

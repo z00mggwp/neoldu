@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:ERR_REQUIRE_ESM|ReferenceError: require is not defined in ES module scope)",
+  "example": "ReferenceError: require is not defined in ES module scope, you can use import instead",
+  "en": {
+    "title": "require and import are mixed up",
+    "why": "This file or package is an ES module, where require does not work the old way.",
+    "fix": "Use import. If the file must stay CommonJS, name it .cjs."
+  },
+  "tr": {
+    "title": "require ile import karışmış",
+    "why": "Bu dosya ya da paket ES modülü; burada require eskisi gibi çalışmaz.",
+    "fix": "import kullan. Dosya CommonJS kalacaksa uzantısını .cjs yap."
+  }
+}

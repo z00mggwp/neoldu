@@ -1,0 +1,14 @@
+{
+  "pattern": "No module named pip\\b",
+  "example": "/usr/bin/python3: No module named pip",
+  "en": {
+    "title": "pip is not installed",
+    "why": "This Python was installed without pip.",
+    "fix": "python -m ensurepip --upgrade. On Debian or Ubuntu: sudo apt install python3-pip python3-venv"
+  },
+  "tr": {
+    "title": "pip kurulu değil",
+    "why": "Bu Python pip olmadan kurulmuş.",
+    "fix": "python -m ensurepip --upgrade. Debian ya da Ubuntu'da: sudo apt install python3-pip python3-venv"
+  }
+}

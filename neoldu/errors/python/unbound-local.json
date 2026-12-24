@@ -1,0 +1,14 @@
+{
+  "pattern": "UnboundLocalError: (?:cannot access local variable|local variable) '(?P<name>\\w+)'",
+  "example": "UnboundLocalError: cannot access local variable 'count' where it is not associated with a value",
+  "en": {
+    "title": "{name} is used before it has a value",
+    "why": "The function assigns to {name} somewhere, so Python treats it as local in the whole function.",
+    "fix": "Give it a value first, pass it in as an argument, or return the new value."
+  },
+  "tr": {
+    "title": "{name} değer almadan kullanılıyor",
+    "why": "Fonksiyon bir yerde {name} değişkenine atama yapıyor, bu yüzden Python onu tüm fonksiyonda yerel sayıyor.",
+    "fix": "Önce değer ver, argüman olarak geçir ya da yeni değeri return et."
+  }
+}

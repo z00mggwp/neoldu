@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Fixed: neoldu did not start on Python 3.11 and older (`SyntaxError`).
-- 24 more errors (48 in total).
+- 30 more errors (54 in total).
 - `--json` output and `--list` of known errors.
 - Piped output is shown as it arrives.
 

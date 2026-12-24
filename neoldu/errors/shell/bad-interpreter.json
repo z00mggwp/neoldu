@@ -1,0 +1,14 @@
+{
+  "pattern": "/(?:usr/)?bin/(?:env|bash|sh)[^\\n]*\\^M|env: ['‘]?\\w+\\\\r['’]?: No such file",
+  "example": "/bin/bash^M: bad interpreter: No such file or directory",
+  "en": {
+    "title": "The script has Windows line endings",
+    "why": "An invisible carriage return at the end of the first line becomes part of the program name.",
+    "fix": "sed -i 's/\\r$//' script.sh, and set your editor to LF."
+  },
+  "tr": {
+    "title": "Betikte Windows satır sonları var",
+    "why": "İlk satırın sonundaki görünmeyen satır başı karakteri program adına karışıyor.",
+    "fix": "sed -i 's/\\r$//' betik.sh yap ve editörü LF'ye ayarla."
+  }
+}

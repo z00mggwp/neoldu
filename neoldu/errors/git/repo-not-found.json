@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:remote: Repository not found|fatal: repository '[^'\\n]+' not found)",
+  "example": "remote: Repository not found.",
+  "en": {
+    "title": "The repository was not found",
+    "why": "The address is wrong, or it is private and you are signed in with an account that may not see it. GitHub gives the same answer for both.",
+    "fix": "Check the address with git remote -v and which account you are signed in with."
+  },
+  "tr": {
+    "title": "Depo bulunamadı",
+    "why": "Adres yanlış ya da depo özel ve girdiğin hesabın görme izni yok. GitHub ikisine de aynı cevabı verir.",
+    "fix": "git remote -v ile adresi ve hangi hesapla girdiğini kontrol et."
+  }
+}
