@@ -22,7 +22,9 @@ Error: listen EADDRINUSE: address already in use :::3000
 
 ## Kurulum
 
-Python 3.9+ yeterli, başka bağımlılık yok.
+Python 3.9+ ve git yeterli, başka bağımlılık yok.
+`pip` `externally-managed-environment` derse (Ubuntu, Debian, Homebrew) `pip install` yerine `pipx install` kullan.
+Windows `neoldu` komutunu bulamazsa `py -m neoldu` yaz.
 
 ```bash
 pip install git+https://github.com/z00mggwp/neoldu
