@@ -1,9 +1,11 @@
 import json
 import re
 import sys
+import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from io import BytesIO, StringIO, TextIOWrapper
+from pathlib import Path
 from unittest import mock
 
 from neoldu import default_lang, explain, load_errors, main
@@ -64,6 +66,16 @@ class PipeTests(unittest.TestCase):
 
 
 class OptionTests(unittest.TestCase):
+    def test_reads_logs_saved_by_windows_powershell(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for encoding in ("utf-16", "utf-8-sig"):
+                log = Path(folder) / "build.log"
+                log.write_text("fatal: not a git repository\r\n", encoding=encoding)
+                err = StringIO()
+                with redirect_stderr(err):
+                    self.assertEqual(main(["--lang", "en", str(log)]), 0)
+                self.assertIn("not a git repository", err.getvalue())
+
     def test_json_keeps_standard_output_clean(self):
         script = "print('fatal: not a git repository'); raise SystemExit(1)"
         out, err = StringIO(), TextIOWrapper(BytesIO())

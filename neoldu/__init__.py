@@ -89,6 +89,13 @@ def read_pipe(out) -> str:
     return "".join(kept)
 
 
+def decode(data: bytes) -> str:
+    """Windows PowerShell 5 writes ``> build.log`` as UTF-16; everything else is read as UTF-8."""
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return data.decode("utf-16", errors="replace")
+    return data.decode("utf-8-sig", errors="replace")
+
+
 def report(found: list[Explanation], lang: str) -> None:
     why, fix = ("Neden", "Çözüm") if lang == "tr" else ("Why", "Fix")
     for e in found:
@@ -129,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
     elif args.file:
         try:
-            text = Path(args.file).read_text(encoding="utf-8", errors="replace")
+            text = decode(Path(args.file).read_bytes())
         except OSError as error:
             print(f"neoldu: {error}", file=sys.stderr)
             return 2
