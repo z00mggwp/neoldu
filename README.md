@@ -41,11 +41,11 @@ neoldu build.log               # kayıtlı bir logu oku
 
 ## Tanıdığı hatalar
 
-Python, Node ve npm, git ve SSH, kabuk (bash, PowerShell, cmd), Docker ve ağ. Tam liste: [errors/](errors).
+Python, Node ve npm, git ve SSH, kabuk (bash, PowerShell, cmd), Docker ve ağ. Tam liste: [neoldu/errors/](neoldu/errors).
 
 ## Hata eklemek
 
-Her hata `errors/` altında tek bir küçük dosya. Kod yazmana gerek yok: [CONTRIBUTING.md](CONTRIBUTING.md).
+Her hata `neoldu/errors/` altında tek bir küçük dosya. Kod yazmana gerek yok: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## In English
 

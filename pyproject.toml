@@ -13,9 +13,9 @@ requires-python = ">=3.9"
 [project.scripts]
 neoldu = "neoldu:main"
 
-[tool.setuptools]
-py-modules = ["neoldu"]
-packages = ["errors", "errors.docker", "errors.git", "errors.network", "errors.node", "errors.python", "errors.shell"]
+[tool.setuptools.packages.find]
+include = ["neoldu*"]
+namespaces = true
 
 [tool.setuptools.package-data]
 "*" = ["*.json"]
