@@ -18,7 +18,7 @@ Error: listen EADDRINUSE: address already in use :::3000
 
 - **İnternet ve API anahtarı yok.** Loglarında parola, yol ve şirket kodu olabilir; hiçbiri bilgisayarından çıkmaz.
 - **Türkçe.** Dil, sistem ayarından seçilir (`--lang tr` / `--lang en`).
-- **Tahmin yürütmez.** Her açıklamayı bir insan yazdı. Tanımadığı hatada "tanımıyorum" der.
+- **Tahmin yürütmez.** Açıklamalar o anda üretilmez, depodaki sabit listeden gelir. Tanımadığı hatada "tanımıyorum" der.
 
 ## Kurulum
 
@@ -52,6 +52,7 @@ Her hata `neoldu/errors/` altında tek bir küçük dosya. Kod yazmana gerek yok
 ## In English
 
 `neoldu` ("what happened?") matches your output against a folder of known errors and explains them.
+The explanations are fixed text in this repo; nothing is generated when you run it.
 No network, no API key, no dependencies. Add an error by adding one JSON file.
 
 ## Lisans
