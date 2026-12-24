@@ -118,7 +118,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.list:
         for name, entry in load_errors().items():
             # A named group stands for something in your own output, so it is shown as an ellipsis.
-            print(f"{name}  {re.sub(r'\{\w+\}', '…', entry[lang]['title'])}")
+            title = re.sub(r"\{\w+\}", "…", entry[lang]["title"])
+            print(f"{name}  {title}")
         return 0
 
     if command:
