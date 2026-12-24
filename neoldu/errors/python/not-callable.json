@@ -1,0 +1,14 @@
+{
+  "pattern": "TypeError: '(?P<type>\\w+)' object is not callable",
+  "example": "TypeError: 'list' object is not callable",
+  "en": {
+    "title": "A {type} is being called like a function",
+    "why": "There are parentheses after a value. Often a variable hides a built-in name such as list, str or max.",
+    "fix": "Rename the variable, or use [ ] if you meant to take an item."
+  },
+  "tr": {
+    "title": "{type} fonksiyon gibi çağrılıyor",
+    "why": "Bir değerin sonuna parantez konmuş. Çoğu zaman bir değişken list, str, max gibi hazır bir adı eziyordur.",
+    "fix": "Değişkenin adını değiştir; eleman almak istiyorsan [ ] kullan."
+  }
+}

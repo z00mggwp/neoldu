@@ -57,7 +57,7 @@ def default_lang() -> str:
     return "tr" if system.startswith(("tr", "turkish")) else "en"
 
 
-def run(command: list[str]) -> tuple[int, str]:
+def run(command: list[str], out) -> tuple[int, str]:
     """Runs the command, shows its output as it comes and keeps the end of it."""
     program = shutil.which(command[0]) or command[0]
     try:
@@ -73,18 +73,18 @@ def run(command: list[str]) -> tuple[int, str]:
     kept: deque[str] = deque(maxlen=KEEP_LINES)
     assert process.stdout is not None
     for raw in process.stdout:
-        sys.stdout.buffer.write(raw)
-        sys.stdout.flush()
+        out.buffer.write(raw)
+        out.flush()
         kept.append(raw.decode("utf-8", errors="replace"))
     return process.wait(), "".join(kept)
 
 
-def read_pipe() -> str:
+def read_pipe(out) -> str:
     """Passes piped input through line by line, so a long build stays visible, and keeps the end of it."""
     kept: deque[str] = deque(maxlen=KEEP_LINES)
     for raw in iter(sys.stdin.buffer.readline, b""):
-        sys.stdout.buffer.write(raw)
-        sys.stdout.flush()
+        out.buffer.write(raw)
+        out.flush()
         kept.append(raw.decode("utf-8", errors="replace"))
     return "".join(kept)
 
@@ -109,12 +109,21 @@ def main(argv: list[str] | None = None) -> int:
         description="Explain the error in your terminal. Works offline.")
     parser.add_argument("file", nargs="?", help="a log file to explain")
     parser.add_argument("--lang", choices=["tr", "en"], default=None)
+    parser.add_argument("--json", action="store_true", help="print the explanations as JSON on standard output")
+    parser.add_argument("--list", action="store_true", help="list the errors neoldu knows")
     parser.add_argument("--version", action="version", version=f"neoldu {__version__}")
     args = parser.parse_args(argv)
     lang = args.lang or default_lang()
 
+    if args.list:
+        for name, entry in load_errors().items():
+            # A named group stands for something in your own output, so it is shown as an ellipsis.
+            print(f"{name}  {re.sub(r'\{\w+\}', '…', entry[lang]['title'])}")
+        return 0
+
     if command:
-        code, text = run(command)
+        # With --json, standard output carries only the JSON, so the command's output goes to stderr.
+        code, text = run(command, sys.stderr if args.json else sys.stdout)
         if code == 0:
             return 0
     elif args.file:
@@ -125,13 +134,16 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         code = 0
     elif not sys.stdin.isatty():
-        text = read_pipe()
+        text = read_pipe(sys.stderr if args.json else sys.stdout)
         code = 0
     else:
         parser.print_help()
         return 2
 
     found = explain(text, lang)
+    if args.json:
+        print(json.dumps([e._asdict() for e in found], ensure_ascii=False, indent=2))
+        return code
     report(found, lang)
     if not found:
         print("\nneoldu: bu hatayı henüz tanımıyorum." if lang == "tr" else "\nneoldu: I do not know this error yet.",

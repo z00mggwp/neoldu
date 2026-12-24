@@ -1,0 +1,14 @@
+{
+  "pattern": "Python was not found; run without arguments to install from the Microsoft Store",
+  "example": "Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut",
+  "en": {
+    "title": "Windows opened the Store stub, not Python",
+    "why": "Python is not installed or not on PATH; 'python' points to a Microsoft Store shortcut.",
+    "fix": "Try py --version. Otherwise install Python from python.org with 'Add to PATH' ticked."
+  },
+  "tr": {
+    "title": "Windows Python yerine Mağaza kısayolunu açtı",
+    "why": "Python kurulu değil ya da PATH'te yok; 'python' Microsoft Mağazası kısayoluna gidiyor.",
+    "fix": "py --version dene. Olmazsa python.org'dan 'Add to PATH' işaretli kur."
+  }
+}

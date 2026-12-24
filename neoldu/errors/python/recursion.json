@@ -1,0 +1,14 @@
+{
+  "pattern": "RecursionError: maximum recursion depth exceeded",
+  "example": "RecursionError: maximum recursion depth exceeded in comparison",
+  "en": {
+    "title": "A function keeps calling itself",
+    "why": "The recursion has no stopping case that is ever reached.",
+    "fix": "Check the condition that should end it, or rewrite it as a loop."
+  },
+  "tr": {
+    "title": "Bir fonksiyon durmadan kendini çağırıyor",
+    "why": "Özyinelemeyi bitirecek koşula hiç ulaşılmıyor.",
+    "fix": "Bitiş koşulunu kontrol et ya da döngüyle yaz."
+  }
+}

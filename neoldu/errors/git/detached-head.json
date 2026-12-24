@@ -1,0 +1,14 @@
+{
+  "pattern": "You are in 'detached HEAD' state|HEAD detached at|fatal: You are not currently on a branch",
+  "example": "fatal: You are not currently on a branch.",
+  "en": {
+    "title": "You are not on a branch",
+    "why": "You checked out a commit or tag directly, so new commits belong to no branch and are easy to lose.",
+    "fix": "To keep your work: git switch -c new-branch. To just go back: git switch main."
+  },
+  "tr": {
+    "title": "Bir branch üzerinde değilsin",
+    "why": "Doğrudan bir commit ya da etiket açtın; yeni commit'ler hiçbir branch'e bağlanmaz, kolayca kaybolur.",
+    "fix": "Yaptığını saklamak için: git switch -c yeni-branch. Geri dönmek için: git switch main."
+  }
+}

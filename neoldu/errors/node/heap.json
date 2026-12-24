@@ -1,0 +1,14 @@
+{
+  "pattern": "JavaScript heap out of memory",
+  "example": "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+  "en": {
+    "title": "Node ran out of memory",
+    "why": "The process needed more than Node's memory limit, because of large data or a leak.",
+    "fix": "For a big build: NODE_OPTIONS=--max-old-space-size=4096. If it keeps growing, process the data in pieces and look for a leak."
+  },
+  "tr": {
+    "title": "Node'un belleği doldu",
+    "why": "İşlem Node'un bellek sınırını aştı: veri büyük ya da bellek sızıntısı var.",
+    "fix": "Büyük bir derleme için: NODE_OPTIONS=--max-old-space-size=4096. Büyümeye devam ediyorsa veriyi parça parça işle ve sızıntıyı ara."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:npm (?:ERR!|error).*EACCES|EACCES: permission denied.*node_modules)",
+  "example": "npm error Error: EACCES: permission denied, mkdir '/usr/local/lib/node_modules/x'",
+  "en": {
+    "title": "npm may not write to that folder",
+    "why": "A global install is trying to write to a folder owned by the administrator.",
+    "fix": "Do not use sudo. Use a Node version manager (nvm, fnm), or set a folder of your own: npm config set prefix ~/.npm-global."
+  },
+  "tr": {
+    "title": "npm o klasöre yazamıyor",
+    "why": "Global kurulum, yöneticiye ait bir klasöre yazmaya çalışıyor.",
+    "fix": "sudo kullanma. Bir Node sürüm yöneticisi (nvm, fnm) kur ya da kendi klasörünü ayarla: npm config set prefix ~/.npm-global."
+  }
+}

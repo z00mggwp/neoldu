@@ -1,0 +1,14 @@
+{
+  "pattern": "fatal: The current branch (?P<branch>\\S+) has no upstream branch",
+  "example": "fatal: The current branch feature/x has no upstream branch.",
+  "en": {
+    "title": "Branch {branch} is not on the remote yet",
+    "why": "Git does not know where to push it.",
+    "fix": "git push -u origin {branch}"
+  },
+  "tr": {
+    "title": "{branch} branch'i henüz uzakta yok",
+    "why": "Git onu nereye göndereceğini bilmiyor.",
+    "fix": "git push -u origin {branch}"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "pattern": "Unable to create '(?P<path>[^'\\n]*index\\.lock)': File exists",
+  "example": "fatal: Unable to create '/repo/.git/index.lock': File exists.",
+  "en": {
+    "title": "Another git process holds the lock",
+    "why": "A git command is still running, or one crashed and left its lock file behind.",
+    "fix": "Close other git programs and editors. If nothing is running, delete {path} and try again."
+  },
+  "tr": {
+    "title": "Kilit başka bir git işleminde",
+    "why": "Bir git komutu hâlâ çalışıyor ya da biri çöküp kilit dosyasını geride bırakmış.",
+    "fix": "Diğer git programlarını ve editörü kapat. Çalışan yoksa {path} dosyasını silip tekrar dene."
+  }
+}

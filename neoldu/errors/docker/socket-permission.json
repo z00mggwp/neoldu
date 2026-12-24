@@ -1,0 +1,14 @@
+{
+  "pattern": "permission denied while trying to connect to the Docker daemon socket",
+  "example": "permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock",
+  "en": {
+    "title": "Your user may not talk to Docker",
+    "why": "The Docker socket belongs to root and the docker group.",
+    "fix": "sudo usermod -aG docker $USER, then log out and in again. Members of that group have root-level power on the machine."
+  },
+  "tr": {
+    "title": "Kullanıcının Docker'a erişim izni yok",
+    "why": "Docker soketi root'a ve docker grubuna ait.",
+    "fix": "sudo usermod -aG docker $USER, sonra oturumu kapatıp aç. Bu gruptakiler makinede root kadar yetkilidir."
+  }
+}

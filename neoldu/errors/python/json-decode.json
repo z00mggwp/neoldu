@@ -1,0 +1,14 @@
+{
+  "pattern": "json\\.(?:decoder\\.)?JSONDecodeError: .*?line (?P<line>\\d+) column (?P<column>\\d+)",
+  "example": "json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "en": {
+    "title": "Invalid JSON at line {line}, column {column}",
+    "why": "The text is not JSON. At line 1 column 1 it is often empty, or an HTML error page instead of the answer you expected.",
+    "fix": "Print the raw text before parsing it, and check the HTTP status if it came from a server."
+  },
+  "tr": {
+    "title": "Geçersiz JSON: satır {line}, sütun {column}",
+    "why": "Metin JSON değil. Satır 1 sütun 1 ise çoğu zaman boştur ya da beklediğin cevap yerine bir HTML hata sayfası gelmiştir.",
+    "fix": "Çözümlemeden önce ham metni yazdır; sunucudan geldiyse HTTP durum kodunu kontrol et."
+  }
+}

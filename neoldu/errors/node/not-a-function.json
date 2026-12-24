@@ -1,0 +1,14 @@
+{
+  "pattern": "TypeError: (?P<name>[\\w$.]+) is not a function",
+  "example": "TypeError: data.map is not a function",
+  "en": {
+    "title": "{name} is not a function",
+    "why": "The value is something else. A common case: .map on an object instead of an array, or a wrong import style.",
+    "fix": "Log the value and its type just before this line, and check how it is exported."
+  },
+  "tr": {
+    "title": "{name} bir fonksiyon değil",
+    "why": "Değer başka bir şey. Sık görülen: dizi yerine nesnede .map ya da yanlış import biçimi.",
+    "fix": "Bu satırdan hemen önce değeri ve tipini yazdır, nasıl export edildiğine bak."
+  }
+}

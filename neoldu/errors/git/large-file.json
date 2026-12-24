@@ -1,0 +1,14 @@
+{
+  "pattern": "GH001: Large files detected|File (?P<file>.+?) is [\\d.]+ MB; this exceeds GitHub's file size limit",
+  "example": "remote: error: File data.zip is 143.00 MB; this exceeds GitHub's file size limit of 100.00 MB",
+  "en": {
+    "title": "A file is too large for GitHub",
+    "why": "GitHub rejects files over 100 MB, even if you deleted them in a later commit.",
+    "fix": "Remove the file from the commits that added it (git rm --cached, then amend or rebase), add it to .gitignore, or use Git LFS."
+  },
+  "tr": {
+    "title": "Dosya GitHub için fazla büyük",
+    "why": "GitHub 100 MB üstü dosyayı reddeder; sonraki bir commit'te silmiş olsan bile.",
+    "fix": "Dosyayı eklendiği commit'lerden çıkar (git rm --cached, sonra amend ya da rebase), .gitignore'a ekle ya da Git LFS kullan."
+  }
+}

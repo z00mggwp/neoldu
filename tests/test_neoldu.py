@@ -1,3 +1,4 @@
+import json
 import re
 import sys
 import unittest
@@ -60,6 +61,25 @@ class PipeTests(unittest.TestCase):
             self.assertEqual(main(["--lang", "en"]), 0)
         self.assertEqual(out.buffer.getvalue(), data)
         self.assertIn("not a git repository", err.getvalue())
+
+
+class OptionTests(unittest.TestCase):
+    def test_json_keeps_standard_output_clean(self):
+        script = "print('fatal: not a git repository'); raise SystemExit(1)"
+        out, err = StringIO(), TextIOWrapper(BytesIO())
+        with redirect_stdout(out), redirect_stderr(err):
+            code = main(["--json", "--lang", "en", "--", sys.executable, "-c", script])
+        self.assertEqual(code, 1)
+        self.assertEqual(json.loads(out.getvalue())[0]["id"], "git/not-a-repository")
+        self.assertIn(b"fatal:", err.buffer.getvalue())
+
+    def test_list_names_every_error(self):
+        out = StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(main(["--list", "--lang", "tr"]), 0)
+        lines = out.getvalue().splitlines()
+        self.assertEqual(len(lines), len(load_errors()))
+        self.assertNotRegex(out.getvalue(), r"\{\w+\}")
 
 
 if __name__ == "__main__":

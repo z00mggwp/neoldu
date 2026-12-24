@@ -34,6 +34,8 @@ pip install git+https://github.com/z00mggwp/neoldu
 neoldu -- npm run dev          # komutu çalıştırır, hata verirse açıklar
 npm run build 2>&1 | neoldu    # çıktıyı boru ile ver
 neoldu build.log               # kayıtlı bir logu oku
+neoldu --json build.log        # sonucu JSON olarak al (editör ve betikler için)
+neoldu --list                  # tanıdığı hataları göster
 ```
 
 `--` ile çalıştırınca komutun çıkış kodu korunur. Komutun çıktısı yakalandığı için soru soran
