@@ -1,0 +1,14 @@
+{
+  "pattern": "FileNotFoundError: \\[(?:Errno 2|WinError \\d)\\][^\\n:]*: '(?P<path>[^']+)'",
+  "example": "FileNotFoundError: [Errno 2] No such file or directory: 'data.csv'",
+  "en": {
+    "title": "{path} was not found",
+    "why": "A relative path is looked up in the folder you ran the program from, not the script's folder.",
+    "fix": "Check the name, or build the path from the script: Path(__file__).parent / 'file'."
+  },
+  "tr": {
+    "title": "{path} bulunamadı",
+    "why": "Göreli yol, betiğin klasöründe değil programı çalıştırdığın klasörde aranır.",
+    "fix": "Adı kontrol et ya da yolu betikten kur: Path(__file__).parent / 'dosya'."
+  }
+}

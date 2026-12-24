@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:ENOENT[^\\n]*package\\.json|Could not read package\\.json)",
+  "example": "npm error Could not read package.json: Error: ENOENT: no such file or directory",
+  "en": {
+    "title": "npm found no package.json",
+    "why": "You are not in the project's folder, or the project has not been created.",
+    "fix": "cd into the folder that has package.json, or start one with npm init -y."
+  },
+  "tr": {
+    "title": "npm package.json bulamadı",
+    "why": "Proje klasöründe değilsin ya da proje henüz oluşturulmamış.",
+    "fix": "package.json olan klasöre geç ya da npm init -y ile oluştur."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "pattern": "TypeError: can only concatenate str \\(not \"(?P<type>\\w+)\"\\) to str",
+  "example": "TypeError: can only concatenate str (not \"int\") to str",
+  "en": {
+    "title": "Text and {type} cannot be added",
+    "why": "One side of + is text and the other is {type}.",
+    "fix": "Convert it with str(value), or put the value inside an f-string."
+  },
+  "tr": {
+    "title": "Metin ile {type} toplanamaz",
+    "why": "+ işaretinin bir yanı metin, diğeri {type}.",
+    "fix": "str(deger) ile çevir ya da değeri bir f-string içine yaz."
+  }
+}

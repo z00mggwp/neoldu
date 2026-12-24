@@ -1,0 +1,14 @@
+{
+  "pattern": "ImportError: cannot import name '(?P<name>\\w+)' from (?:partially initialized module )?'(?P<module>[\\w.]+)'",
+  "example": "ImportError: cannot import name 'soft_unicode' from 'markupsafe'",
+  "en": {
+    "title": "{module} has no {name}",
+    "why": "The installed version differs from what the code expects, two files import each other, or your own file has the same name as the library.",
+    "fix": "Rename your file if it is called {module}.py. Otherwise check the version: python -m pip show {module}."
+  },
+  "tr": {
+    "title": "{module} içinde {name} yok",
+    "why": "Kurulu sürüm kodun beklediğinden farklı, iki dosya birbirini içe aktarıyor ya da kendi dosyan kütüphaneyle aynı adda.",
+    "fix": "Dosyanın adı {module}.py ise değiştir. Değilse sürüme bak: python -m pip show {module}."
+  }
+}

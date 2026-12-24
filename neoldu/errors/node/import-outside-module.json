@@ -1,0 +1,14 @@
+{
+  "pattern": "SyntaxError: Cannot use import statement outside a module",
+  "example": "SyntaxError: Cannot use import statement outside a module",
+  "en": {
+    "title": "Node treats this file as CommonJS",
+    "why": "It uses import, but nothing says it is an ES module.",
+    "fix": "Add \"type\": \"module\" to package.json, or name the file .mjs."
+  },
+  "tr": {
+    "title": "Node bu dosyayı CommonJS sayıyor",
+    "why": "Dosya import kullanıyor ama ES modülü olduğu belirtilmemiş.",
+    "fix": "package.json'a \"type\": \"module\" ekle ya da dosyayı .mjs yap."
+  }
+}

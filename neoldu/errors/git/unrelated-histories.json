@@ -1,0 +1,14 @@
+{
+  "pattern": "fatal: refusing to merge unrelated histories",
+  "example": "fatal: refusing to merge unrelated histories",
+  "en": {
+    "title": "The two histories share no commit",
+    "why": "Usually the remote repository was created with a README while yours was started separately.",
+    "fix": "If both really belong together: git pull --allow-unrelated-histories, then fix any conflicts."
+  },
+  "tr": {
+    "title": "İki geçmişin ortak commit'i yok",
+    "why": "Genelde uzak depo README ile açılmış, seninki ise ayrı başlatılmıştır.",
+    "fix": "İkisi gerçekten aynı projeyse: git pull --allow-unrelated-histories, sonra çakışmaları çöz."
+  }
+}

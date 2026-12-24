@@ -1,0 +1,14 @@
+{
+  "pattern": "^SyntaxError: (?P<detail>[^\\n]+)$",
+  "example": "SyntaxError: invalid syntax",
+  "en": {
+    "title": "Python cannot read the code",
+    "why": "A line is not valid Python: {detail}.",
+    "fix": "Look at the line marked with ^ and at the line before it; a missing bracket, quote or colon is usual."
+  },
+  "tr": {
+    "title": "Python kodu okuyamıyor",
+    "why": "Bir satır geçerli Python değil: {detail}.",
+    "fix": "^ ile işaretlenen satıra ve bir öncekine bak; çoğunlukla parantez, tırnak ya da iki nokta eksiktir."
+  }
+}

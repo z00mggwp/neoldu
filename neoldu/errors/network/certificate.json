@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:CERTIFICATE_VERIFY_FAILED|SSL certificate problem|UNABLE_TO_VERIFY_LEAF_SIGNATURE|SELF_SIGNED_CERT_IN_CHAIN|unable to get local issuer certificate)",
+  "example": "curl: (60) SSL certificate problem: unable to get local issuer certificate",
+  "en": {
+    "title": "The server's certificate cannot be verified",
+    "why": "A company proxy or antivirus may replace certificates, the computer's clock may be wrong, or the server's setup is broken.",
+    "fix": "Check the date and time, then add your company's root certificate. Do not turn verification off."
+  },
+  "tr": {
+    "title": "Sunucunun sertifikası doğrulanamıyor",
+    "why": "Şirket vekili ya da antivirüs sertifikayı değiştiriyor olabilir, saat yanlış olabilir ya da sunucu hatalı kurulmuştur.",
+    "fix": "Tarih ve saati kontrol et, gerekiyorsa şirketin kök sertifikasını ekle. Doğrulamayı kapatma."
+  }
+}

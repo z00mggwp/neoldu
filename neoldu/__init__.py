@@ -79,6 +79,16 @@ def run(command: list[str]) -> tuple[int, str]:
     return process.wait(), "".join(kept)
 
 
+def read_pipe() -> str:
+    """Passes piped input through line by line, so a long build stays visible, and keeps the end of it."""
+    kept: deque[str] = deque(maxlen=KEEP_LINES)
+    for raw in iter(sys.stdin.buffer.readline, b""):
+        sys.stdout.buffer.write(raw)
+        sys.stdout.flush()
+        kept.append(raw.decode("utf-8", errors="replace"))
+    return "".join(kept)
+
+
 def report(found: list[Explanation], lang: str) -> None:
     why, fix = ("Neden", "Çözüm") if lang == "tr" else ("Why", "Fix")
     for e in found:
@@ -115,9 +125,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         code = 0
     elif not sys.stdin.isatty():
-        text = sys.stdin.buffer.read().decode("utf-8", errors="replace")
-        sys.stdout.write(text)
-        sys.stdout.flush()
+        text = read_pipe()
         code = 0
     else:
         parser.print_help()

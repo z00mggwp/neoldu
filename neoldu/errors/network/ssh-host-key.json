@@ -1,0 +1,14 @@
+{
+  "pattern": "Host key verification failed",
+  "example": "Host key verification failed.",
+  "en": {
+    "title": "SSH does not trust the server",
+    "why": "The server is new to this computer, or its key changed. A changed key can also mean someone is in between.",
+    "fix": "For a new server, connect once by hand and compare the fingerprint. If it changed and you know why: ssh-keygen -R <server>."
+  },
+  "tr": {
+    "title": "SSH sunucuya güvenmiyor",
+    "why": "Sunucu bu bilgisayar için yeni ya da anahtarı değişmiş. Değişen anahtar araya birinin girdiği anlamına da gelebilir.",
+    "fix": "Yeni sunucuysa bir kez elle bağlanıp parmak izini karşılaştır. Değiştiğini ve nedenini biliyorsan: ssh-keygen -R <sunucu>."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "pattern": "E404[^\\n]*?registry\\.npmjs\\.org/(?P<name>[^\\s'\\\"]+)",
+  "example": "npm error 404 Not Found - GET https://registry.npmjs.org/no-such-pkg - Not found\nnpm error code E404 https://registry.npmjs.org/no-such-pkg",
+  "en": {
+    "title": "The npm package {name} does not exist",
+    "why": "The name is misspelled, or the package is private.",
+    "fix": "Check the exact name on npmjs.com before installing. Do not guess: look-alike names can be malicious."
+  },
+  "tr": {
+    "title": "{name} adlı npm paketi yok",
+    "why": "Ad yanlış yazılmış ya da paket özel.",
+    "fix": "Kurmadan önce tam adı npmjs.com'da kontrol et. Tahmin etme: benzer adlı paketler zararlı olabilir."
+  }
+}

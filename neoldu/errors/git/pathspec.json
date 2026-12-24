@@ -1,0 +1,14 @@
+{
+  "pattern": "error: pathspec '(?P<name>[^']+)' did not match any file\\(s\\) known to git",
+  "example": "error: pathspec 'devlop' did not match any file(s) known to git",
+  "en": {
+    "title": "git knows no branch or file called {name}",
+    "why": "The name is misspelled, or the branch has not been fetched yet.",
+    "fix": "git branch -a lists the branches; run git fetch first for a new remote branch."
+  },
+  "tr": {
+    "title": "git {name} adında dal ya da dosya tanımıyor",
+    "why": "Ad yanlış ya da dal henüz indirilmemiş.",
+    "fix": "git branch -a dalları listeler; yeni bir uzak dal için önce git fetch yap."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:Author identity unknown|Please tell me who you are)",
+  "example": "Author identity unknown\n\n*** Please tell me who you are.",
+  "en": {
+    "title": "git does not know your name",
+    "why": "A commit needs a name and an e-mail address.",
+    "fix": "git config --global user.name \"Name\" and git config --global user.email \"you@example.com\". The address is visible in public commits."
+  },
+  "tr": {
+    "title": "git adını bilmiyor",
+    "why": "Commit için ad ve e-posta gerekir.",
+    "fix": "git config --global user.name \"Ad\" ve git config --global user.email \"sen@ornek.com\". Bu adres herkese açık commit'lerde görünür."
+  }
+}

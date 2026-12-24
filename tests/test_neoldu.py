@@ -52,5 +52,15 @@ class BehaviourTests(unittest.TestCase):
         self.assertIn("was not found", missing.getvalue())
 
 
+class PipeTests(unittest.TestCase):
+    def test_piped_output_is_passed_through_and_explained(self):
+        data = b"building\nfatal: not a git repository\n"
+        out, err = TextIOWrapper(BytesIO()), StringIO()
+        with mock.patch("sys.stdin", TextIOWrapper(BytesIO(data))), redirect_stdout(out), redirect_stderr(err):
+            self.assertEqual(main(["--lang", "en"]), 0)
+        self.assertEqual(out.buffer.getvalue(), data)
+        self.assertIn("not a git repository", err.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
