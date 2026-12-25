@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:The term '|ObjectNotFound: \\()(?P<name>[^'\\n]+?)(?:' is not recognized as|:String\\)[^\\n]*CommandNotFoundException)",
+  "example": "node: The term 'node' is not recognized as a name of a cmdlet, function, script file, or executable program.",
+  "en": {
+    "title": "PowerShell does not know the command {name}",
+    "why": "It is not installed, or its folder is not on PATH.",
+    "fix": "Install it and open a new terminal. For a script in this folder, write .\\ before its name."
+  },
+  "tr": {
+    "title": "PowerShell {name} komutunu tanımıyor",
+    "why": "Kurulu değil ya da klasörü PATH'te yok.",
+    "fix": "Kur ve yeni bir terminal aç. Bulunduğun klasördeki bir betikse adının başına .\\ yaz."
+  }
+}

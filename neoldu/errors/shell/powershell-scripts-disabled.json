@@ -1,5 +1,5 @@
 {
-  "pattern": "cannot be loaded because running scripts is disabled on this system",
+  "pattern": "running scripts is disabled on this system|PSSecurityException[\\s\\S]{0,200}?UnauthorizedAccess",
   "example": "npm.ps1 cannot be loaded because running scripts is disabled on this system.",
   "en": {
     "title": "PowerShell does not run scripts yet",

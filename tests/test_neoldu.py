@@ -55,6 +55,38 @@ class BehaviourTests(unittest.TestCase):
         self.assertIn("was not found", missing.getvalue())
 
 
+class FirstRunTests(unittest.TestCase):
+    def test_forgotten_double_dash_is_pointed_out(self):
+        err = StringIO()
+        with redirect_stderr(err), self.assertRaises(SystemExit):
+            main(["--lang", "en", "npm", "run", "dev"])
+        self.assertIn("neoldu -- npm run dev", err.getvalue())
+
+    def test_ctrl_c_ends_quietly(self):
+        err = StringIO()
+        with mock.patch("neoldu.relay", side_effect=KeyboardInterrupt), redirect_stderr(err):
+            code = main(["--lang", "en", "--", sys.executable, "-c", "pass"])
+        self.assertEqual((code, err.getvalue()), (130, ""))
+
+
+class RealOutputTests(unittest.TestCase):
+    def test_messages_from_other_shells_and_newer_tools(self):
+        cases = {
+            "Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'express' imported from /a/b.mjs": "node/cannot-find-module",
+            "zsh: command not found: pnpm": "shell/command-not-found",
+            "sh: 1: vite: not found": "shell/command-not-found",
+            "'node' iç ya da dış komut, çalıştırılabilir\nprogram ya da toplu iş dosyası olarak tanınmıyor.": "shell/windows-not-recognized",
+            "    + CategoryInfo          : ObjectNotFound: (node:String) [], CommandNotFoundException": "shell/powershell-not-recognized",
+            "    + CategoryInfo          : SecurityError: (:) [], PSSecurityException\n"
+            "    + FullyQualifiedErrorId : UnauthorizedAccess": "shell/powershell-scripts-disabled",
+            "failed to connect to the docker API at unix:///var/run/docker.sock": "docker/daemon-not-running",
+            "remote: Support for password authentication was removed on August 13, 2021.": "git/auth-failed",
+        }
+        for text, expected in cases.items():
+            with self.subTest(expected):
+                self.assertEqual([e.id for e in explain(text)], [expected])
+
+
 class PipeTests(unittest.TestCase):
     def test_piped_output_is_passed_through_and_explained(self):
         data = b"building\nfatal: not a git repository\n"

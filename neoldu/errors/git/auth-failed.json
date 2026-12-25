@@ -1,0 +1,14 @@
+{
+  "pattern": "(?:fatal: Authentication failed for|Support for password authentication was removed)",
+  "example": "fatal: Authentication failed for 'https://github.com/user/repo.git/'",
+  "en": {
+    "title": "The server did not accept your sign-in",
+    "why": "The password or token is wrong or expired. GitHub does not take account passwords here.",
+    "fix": "Use a personal access token as the password, or sign in with: gh auth login"
+  },
+  "tr": {
+    "title": "Sunucu giriş bilgilerini kabul etmedi",
+    "why": "Parola ya da anahtar yanlış veya süresi dolmuş. GitHub burada hesap parolasını kabul etmez.",
+    "fix": "Parola yerine kişisel erişim anahtarı (token) kullan ya da şununla giriş yap: gh auth login"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "pattern": "'(?P<name>[^'\\n]+)' is not recognized as an internal or external command",
+  "pattern": "'(?P<name>[^'\\n]+)' (?:is not recognized as an internal or external command|iç ya da dış komut)",
   "example": "'node' is not recognized as an internal or external command,",
   "en": {
     "title": "Windows does not know the command {name}",

@@ -1,5 +1,5 @@
 {
-  "pattern": "Cannot find module '(?P<name>[^']+)'",
+  "pattern": "Cannot find (?:module|package) '(?P<name>[^']+)'",
   "example": "Error: Cannot find module 'express'",
   "en": {
     "title": "Node cannot find {name}",

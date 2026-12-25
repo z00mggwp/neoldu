@@ -70,23 +70,42 @@ def run(command: list[str], out) -> tuple[int, str]:
         message = f"{command[0]}: Permission denied"
         print(message, file=sys.stderr)
         return 126, message
-    kept: deque[str] = deque(maxlen=KEEP_LINES)
     assert process.stdout is not None
-    for raw in process.stdout:
-        out.buffer.write(raw)
+    try:
+        text = relay(process.stdout, out)
+        return process.wait(), text
+    except KeyboardInterrupt:
+        # Ctrl+C reaches the command too: stopping a dev server is not an error to explain.
+        process.wait()
+        return 130, ""
+
+
+def decode_line(raw: bytes) -> str:
+    """Programs write UTF-8; Windows' own tools use the console's code page (cp857 in Turkish)."""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("oem" if os.name == "nt" else "utf-8", errors="replace")
+
+
+def relay(source, out) -> str:
+    """Copies ``source`` to ``out`` as it arrives, prompts and progress bars included, and keeps the last lines."""
+    kept: deque[bytes] = deque(maxlen=KEEP_LINES)
+    pending = b""
+    for chunk in iter(lambda: source.read1(65536), b""):
+        out.buffer.write(chunk)
         out.flush()
-        kept.append(raw.decode("utf-8", errors="replace"))
-    return process.wait(), "".join(kept)
+        *lines, pending = (pending + chunk).split(b"\n")
+        kept.extend(lines)
+        pending = pending[-65536:]  # a progress bar may never end its line
+    if pending:
+        kept.append(pending)
+    return "\n".join(decode_line(line) for line in kept)
 
 
 def read_pipe(out) -> str:
-    """Passes piped input through line by line, so a long build stays visible, and keeps the end of it."""
-    kept: deque[str] = deque(maxlen=KEEP_LINES)
-    for raw in iter(sys.stdin.buffer.readline, b""):
-        out.buffer.write(raw)
-        out.flush()
-        kept.append(raw.decode("utf-8", errors="replace"))
-    return "".join(kept)
+    """Passes piped input through, so a long build stays visible, and keeps the end of it."""
+    return relay(sys.stdin.buffer, out)
 
 
 def decode(data: bytes) -> str:
@@ -119,8 +138,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="print the explanations as JSON on standard output")
     parser.add_argument("--list", action="store_true", help="list the errors neoldu knows")
     parser.add_argument("--version", action="version", version=f"neoldu {__version__}")
-    args = parser.parse_args(argv)
+    args, extra = parser.parse_known_args(argv)
     lang = args.lang or default_lang()
+    if extra:
+        if args.file and not command:  # "neoldu npm run dev": the -- was forgotten
+            parser.error(f"to run a command put -- before it: neoldu -- {' '.join(argv[argv.index(args.file):])}")
+        parser.error(f"unrecognized arguments: {' '.join(extra)}")
 
     if args.list:
         for name, entry in load_errors().items():
@@ -132,17 +155,22 @@ def main(argv: list[str] | None = None) -> int:
     if command:
         # With --json, standard output carries only the JSON, so the command's output goes to stderr.
         code, text = run(command, sys.stderr if args.json else sys.stdout)
-        if code == 0:
-            return 0
+        if code in (0, 130):  # 130: stopped with Ctrl+C
+            return code
     elif args.file:
         try:
             text = decode(Path(args.file).read_bytes())
         except OSError as error:
             print(f"neoldu: {error}", file=sys.stderr)
+            if not Path(args.file).exists() and shutil.which(args.file):
+                print(f"neoldu: to run a command put -- before it: neoldu -- {args.file}", file=sys.stderr)
             return 2
         code = 0
     elif not sys.stdin.isatty():
-        text = read_pipe(sys.stderr if args.json else sys.stdout)
+        try:
+            text = read_pipe(sys.stderr if args.json else sys.stdout)
+        except KeyboardInterrupt:
+            return 130
         code = 0
     else:
         parser.print_help()

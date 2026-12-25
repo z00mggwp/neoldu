@@ -1,5 +1,5 @@
 {
-  "pattern": "(?m)(?:^|: )(?P<name>[\\w.+-]+): (?:command )?not found$",
+  "pattern": "(?m)(?:(?:^|: )command not found: |(?:^|: )(?=[\\w.+-]+: (?:command )?not found$))(?P<name>[\\w.+-]+)(?:: (?:command )?not found)?$",
   "example": "bash: docker: command not found",
   "en": {
     "title": "The command {name} was not found",

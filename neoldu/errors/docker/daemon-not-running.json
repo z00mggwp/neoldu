@@ -1,5 +1,5 @@
 {
-  "pattern": "(?:Cannot connect to the Docker daemon|error during connect:.*docker)",
+  "pattern": "(?:Cannot connect to the Docker daemon|failed to connect to the docker API|error during connect:.*docker)",
   "example": "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?",
   "en": {
     "title": "Docker is not running",
