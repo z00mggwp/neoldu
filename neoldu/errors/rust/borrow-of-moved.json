@@ -1,0 +1,14 @@
+{
+  "pattern": "^error\\[E0382\\]: borrow of moved value(?::[^\\r\\n]*)?[ \\t]*$",
+  "example": "error[E0382]: borrow of moved value: `name`",
+  "en": {
+    "title": "Trying to borrow a moved value",
+    "why": "An earlier assignment or function call transferred ownership of the value. The old variable can no longer be borrowed.",
+    "fix": "Use the new owner if possible. If the function only needs to read the value, take a reference and pass the value with & instead. If you need a separate copy and the type implements Clone, call .clone() before moving it."
+  },
+  "tr": {
+    "title": "Taşınmış bir değer ödünç alınmaya çalışılıyor",
+    "why": "Daha önceki bir atama veya fonksiyon çağrısı değerin sahipliğini başka yere taşımış. Eski değişken artık ödünç alınamaz.",
+    "fix": "Mümkünse değerin yeni sahibini kullan. Fonksiyon değeri sadece okuyacaksa parametresini referans olarak değiştir ve değeri & ile geçir. Ayrı bir kopya gerekiyorsa ve tür Clone özelliğini destekliyorsa değeri taşımadan önce .clone() çağır."
+  }
+}
