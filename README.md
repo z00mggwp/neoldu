@@ -45,7 +45,7 @@ neoldu --list                  # tanıdığı hataları göster
 
 ## Tanıdığı hatalar
 
-Python, Node ve npm, git ve SSH, kabuk (bash, PowerShell, cmd), Docker, Rust ve ağ. Tam liste: [neoldu/errors/](neoldu/errors).
+Python, Node ve npm, git ve SSH, kabuk (bash, PowerShell, cmd), Docker, Rust, C# ve ağ. Tam liste: [neoldu/errors/](neoldu/errors).
 
 ## Hata eklemek
 

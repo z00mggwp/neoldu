@@ -1,0 +1,14 @@
+{
+  "pattern": "System\\.NullReferenceException: Object reference not set to an instance of an object",
+  "example": "System.NullReferenceException: Object reference not set to an instance of an object.",
+  "en": {
+    "title": "Something your code used was null",
+    "why": "The code read a member of a variable that holds nothing. The object was never created, or a search did not find it.",
+    "fix": "Go to the first line of the stack that is your code and check what stands before each dot. Give it a value, or test it with \"if (x != null)\" when it can be empty."
+  },
+  "tr": {
+    "title": "Kodun kullandığı bir şey null",
+    "why": "Kod, içi boş olan bir değişkenin üyesine erişmeye çalıştı. Nesne hiç oluşturulmamış ya da bir arama onu bulamamış.",
+    "fix": "Hata yığınında senin koduna ait ilk satıra git ve her noktadan önceki değeri kontrol et. Ona bir değer ver ya da boş olabiliyorsa \"if (x != null)\" ile kontrol et."
+  }
+}
